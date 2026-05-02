@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destroyed by Fuzzy Destroyers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --fg: #d4d4d4;
+            --glitch-red: rgba(180, 60, 60, 0.40);
+            --glitch-blue: rgba(60, 100, 140, 0.40);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Subtle film grain */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .glitch-container {
+            position: relative;
+            text-align: center;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .glitch {
+            font-size: clamp(1.6rem, 4.5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--fg);
+            position: relative;
+            line-height: 1.2;
+        }
+
+        .glitch-line {
+            display: block;
+        }
+
+        /* Restrained chromatic aberration layers */
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            opacity: 0;
+        }
+
+        .glitch::before {
+            left: 1.5px;
+            color: transparent;
+            text-shadow: -1.5px 0 var(--glitch-red);
+            animation: glitch-r 3.5s infinite;
+        }
+
+        .glitch::after {
+            left: -1.5px;
+            color: transparent;
+            text-shadow: 1.5px 0 var(--glitch-blue);
+            animation: glitch-b 4s infinite;
+        }
+
+        @keyframes glitch-r {
+            0%, 82%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); }
+            83% { opacity: 1; clip-path: inset(30% 0 60% 0); transform: translateX(-1px); }
+            84% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+            87% { opacity: 1; clip-path: inset(55% 0 30% 0); transform: translateX(1px); }
+            88% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+            91% { opacity: 1; clip-path: inset(10% 0 80% 0); transform: translateX(-2px); }
+            92% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+        }
+
+        @keyframes glitch-b {
+            0%, 78%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); }
+            79% { opacity: 1; clip-path: inset(15% 0 75% 0); transform: translateX(1px); }
+            80% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+            85% { opacity: 1; clip-path: inset(45% 0 40% 0); transform: translateX(-1px); }
+            86% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+            89% { opacity: 1; clip-path: inset(70% 0 15% 0); transform: translateX(2px); }
+            90% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="glitch-container">
+        <div class="glitch" data-text="Destroyed by Fuzzy Destroyers">
+            <span class="glitch-line">Destroyed by</span>
+            <span class="glitch-line">Fuzzy Destroyers</span>
+        </div>
+    </div>
+</body>
+</html>
